@@ -1,6 +1,6 @@
 {
   "name": "@mosmmy/shortname",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "shortname is a JavaScript function designed to shorten names in a simple and user-friendly way. The function allows users to quickly enter full names and receive abbreviated versions of those names in return",
   "displayName": "shortname",
   "type": "module",
@@ -42,7 +42,7 @@
   "homepage": "https://github.com/moser-jose/shortname",
   "repository": {
     "type": "git",
-    "url": "https://github.com/moser-jose/shortname.git"
+    "url": "git+https://github.com/moser-jose/shortname.git"
   },
   "bugs": {
     "url": "https://github.com/moser-jose/shortname/issues"
