@@ -4,6 +4,10 @@ on:
   release:
     types: [created]
 
+permissions:
+  id-token: write # npm trusted publishing (OIDC)
+  contents: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -16,7 +20,7 @@ jobs:
         with:
           node-version: 24.x
           registry-url: 'https://registry.npmjs.org'
-          cache: 'npm'
+          package-manager-cache: false # no cache in release builds
 
       - name: Check package version
         run: |
@@ -31,10 +35,9 @@ jobs:
         run: npm ci
 
       # prepublishOnly runs lint, tests and build before publishing.
+      # Auth is OIDC: the repo and this file must be a trusted publisher on npmjs.com.
       - name: Publish to NPM
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub Release Summary
         run: |
