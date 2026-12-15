@@ -1,6 +1,6 @@
 const PREPOSITIONS = new Set(['de', 'do', 'dos', 'da', 'das', 'e'])
 
-const removeAccents = (text: string): string => text.normalize('NFD').replace(/[̀-ͯ]/g, '')
+const removeAccents = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '')
 
 const capitalize = (word: string): string =>
   word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
@@ -32,7 +32,7 @@ export function shortName(fullName: string, ...positionArgs: Positions): string 
   const words = fullName
     .normalize('NFC')
     .split(/[\s_-]+/)
-    .map(word => word.replace(/[^\p{L}]|[ªº]/gu, ''))
+    .map(word => (/^\p{L}\.$/u.test(word) ? word : word.replace(/[^\p{L}]|[ªº]/gu, '')))
     .filter(Boolean)
 
   if (words.length === 0) return undefined
