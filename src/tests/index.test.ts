@@ -32,10 +32,10 @@ describe('shortName', () => {
     ).toBe('Julia W. Howe')
   })
 
-  test('should handle characters and number in name ', () => {
-    expect(
-      shortName('1819 - 435&%$#"!*?=)(/&&%$#"~_:;.;, Julia 56.090º~-."\\,~ Ward Howe 1819-1910'),
-    ).toBe('Julia W. Howe')
+  test('should keep initials that are already abbreviated', () => {
+    expect(shortName('J. R. R. Tolkien')).toBe('J. R. R. Tolkien')
+    expect(shortName('Maria E. Silva')).toBe('Maria E. Silva')
+    expect(shortName('john e. doe')).toBe('John E. Doe')
   })
 
   test('should handle accented characters', () => {

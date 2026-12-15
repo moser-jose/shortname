@@ -15,11 +15,12 @@
   },
   "files": [
     "dist",
-    "src",
-    "!src/tests",
     "LICENSE.md",
     "README.md"
   ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "rm -rf dist && tsc",
     "test": "jest",

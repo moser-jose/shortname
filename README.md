@@ -21,7 +21,9 @@ shortName('Ana Beatriz Costa Lima') // Ana B. C. Lima
 
 - Keeps the first and last names and abbreviates the ones in between.
 - Lets you choose which names to abbreviate by position.
+- Accepts names separated by spaces, underscores (`_`) or hyphens (`-`).
 - Cleans the input: removes digits, symbols and extra spaces, and normalizes capitalization.
+- Keeps initials that are already abbreviated (`J. R. R. Tolkien` stays as it is).
 - Removes accents from initials (`Ângelo` becomes `A.`) and keeps them in complete names.
 - Written in TypeScript, ships its own type declarations.
 - No runtime dependencies, 100% test coverage.
@@ -48,7 +50,7 @@ pnpm add @mosmmy/shortname
 
 ## Quick start
 
-The package is an ES module and exports a single named function, `shortName`:
+The package is an ES module, needs Node.js 22 or later, and exports a single named function, `shortName`:
 
 ```javascript
 import { shortName } from '@mosmmy/shortname'
@@ -145,6 +147,10 @@ The input is cleaned before shortening:
 | `'  John   James  Doe  '`                | `John J. Doe`       | Extra spaces are removed.                                     |
 | `'Mário Pedro4 António'`                 | `Mário P. António`  | Digits and symbols are removed.                               |
 | `'Julia Ward Howe 1819-1910'`            | `Julia W. Howe`     | Words made only of digits/symbols are dropped.                |
+| `'Ana_Paula-Ribeiro Silva'`              | `Ana P. R. Silva`   | Underscores and hyphens separate names, like spaces.          |
+| `'Jean-Luc Picard'`                      | `Jean L. Picard`    | So a hyphenated name counts as two names.                     |
+| `'J. R. R. Tolkien'`                     | `J. R. R. Tolkien`  | Initials that are already abbreviated are kept.               |
+| `'Maria E. Silva'`                       | `Maria E. Silva`    | `E.` with a dot is an initial, not the preposition `e`.       |
 | `'jOsÉ'`                                 | `José`              | Names are capitalized, the rest is lowercased.                |
 | `'Ângelo de Jesus Mateus de Almeida'`    | `Ângelo de J. M. de Almeida` | Accents are kept in complete names.                  |
 | `'Maria DA Silva'`                       | `Maria da Silva`    | Prepositions are always lowercase.                            |
